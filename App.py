@@ -5,6 +5,7 @@ import joblib
 import sqlite3
 from datetime import datetime
 from sklearn.preprocessing import LabelEncoder
+from huggingface_hub import hf_hub_download
 # =========================================
 # 1. PAGE CONFIGURATION
 # =========================================
@@ -23,7 +24,12 @@ st.set_page_config(
 @st.cache_resource
 def load_resources():
 
-    model = joblib.load("car_price_model.pkl")
+    model_path = hf_hub_download(
+        repo_id="Manjuthangavell/car-price-prediction-model",
+        filename="car_price_model.pkl"
+    )
+
+    model = joblib.load(model_path)
     data = pd.read_csv("featured_data.csv")
 
     encoders = {}
@@ -43,6 +49,8 @@ def load_resources():
 
     return model, data, encoders
 
+
+model, data, encoders = load_resources()
 
 model, data, encoders = load_resources()
 # =====================================
